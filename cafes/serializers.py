@@ -2,6 +2,7 @@ from rest_framework import serializers
 from .models import Cafe
 from .models import Barrio
 from .models import Reviewer
+from .models import Review
 
 # We create a class that inherits from DRF's ModelSerializer.
 class CafeSerializer(serializers.ModelSerializer):
@@ -29,3 +30,9 @@ class ReviewerSerializer(serializers.ModelSerializer):
     class Meta:
         model = Reviewer
         fields = ['name','join_date']
+
+
+class ReviewSerializer(serializers.ModelSerializer):
+    class Meta:   
+        model = Review
+        fields = ['id', 'cafe', 'reviewer', 'comment', 'rating']

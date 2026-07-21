@@ -20,8 +20,7 @@ class Cafe(models.Model):
     address = models.CharField(max_length=200)
     notes = models.TextField(blank=True)
     rating = models.IntegerField(
-        validators=[MinValueValidator(1), MaxValueValidator(5)]
-    )
+        validators=[MinValueValidator(1), MaxValueValidator(5)])
     has_good_medialunas = models.BooleanField(default=False)
 
     class Meta:
@@ -47,3 +46,13 @@ class Reviewer(models.Model):
 
     def __str__(self):
         return f"{self.name} ({self.join_date})"
+    
+class Review(models.Model):
+    cafe = models.ForeignKey(Cafe, on_delete=models.CASCADE)
+    reviewer = models.ForeignKey(Reviewer, on_delete=models.CASCADE)
+    comment = models.CharField(max_length=200)
+    rating = models.IntegerField(
+        validators=[MinValueValidator(1), MaxValueValidator(5)])
+
+    def __str__(self):
+        return f"{self.reviewer} > ({self.cafe})"

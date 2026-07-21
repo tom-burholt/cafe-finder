@@ -46,7 +46,8 @@
         dialog.innerHTML = `
             <h2>${cafe.name}</h2>
             <p>Barrio: ${cafe.barrio}</p>
-            <p>Address: ${cafe.address}</p>`
+            <p>Address: ${cafe.address}</p>
+            <p>Comment: ${cafe.notes}</p>`
 
         const infocard = document.getElementById(`${cafe.id}`);
         infocard.addEventListener('click', () => {
@@ -57,7 +58,7 @@
         cafeListDiv.appendChild(dialog)
 
         }
-    }
+}
 
     async function getCafes() {
         const response = await fetch('http://localhost:8000/api/cafes/');

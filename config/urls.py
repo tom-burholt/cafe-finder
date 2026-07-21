@@ -25,10 +25,12 @@ router = DefaultRouter()
 router.register(r'cafes', views.CafeViewSet)
 router.register(r'barrio', views.BarrioViewSet)
 router.register(r'reviewers', views.ReviewerViewSet)
+router.register(r'review', views.ReviewViewSet)
 
 urlpatterns = [
         path('admin/', admin.site.urls),
         path('api/', include(router.urls)),
         path('reviewers/', include(router.urls)),
         path('', TemplateView.as_view(template_name='index.html'), name='home'),
+        path('review/', include(router.urls)),
         ]
