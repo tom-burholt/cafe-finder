@@ -22,6 +22,7 @@ class Cafe(models.Model):
     rating = models.IntegerField(
         validators=[MinValueValidator(1), MaxValueValidator(5)])
     has_good_medialunas = models.BooleanField(default=False)
+    recommendation_count = models.IntegerField(default=0)
 
     class Meta:
         ordering = ['-rating', 'name']

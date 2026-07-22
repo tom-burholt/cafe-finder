@@ -12,7 +12,7 @@ class CafeSerializer(serializers.ModelSerializer):
     # 1. Tell the serializer which model it's based on.
         model = Cafe
         # 2. Define the "whitelist" of fields to include in the API.
-        fields = ['id', 'name', 'barrio', 'address', 'rating', 'notes','has_good_medialunas', 'summary']
+        fields = ['id', 'name', 'barrio', 'address', 'rating', 'notes','has_good_medialunas', 'summary','recommendation_count']
 
     def get_summary(self, obj):
         return f"{obj.name} is a {obj.rating}-star cafe."
